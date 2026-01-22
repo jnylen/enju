@@ -1,0 +1,15 @@
+/target/
+/examples/target/
+
+*.bk
+enju.db
+enju.toml
+enju.db.old
+suzuka.toml
+
+cc
+*.db
+*.db.backup
+users.*.sql
+quotes.*.sql
+MIGRATIONS.md

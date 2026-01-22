@@ -1,0 +1,1 @@
+DROP TABLE listenbrainz_cache;

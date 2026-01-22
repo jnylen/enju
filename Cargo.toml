@@ -1,0 +1,109 @@
+# Copyright (C) 2017  ParadoxSpiral
+#
+# This file is part of enju.
+#
+# Enju is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# Enju is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with Enju.  If not, see <http://www.gnu.org/licenses/>.
+
+
+[package]
+name = "enju"
+version = "0.5.0"
+authors = ["davic"]
+edition = "2018"
+
+[dependencies]
+chrono = "0.4"
+chrono-tz = "0.10"
+chrono-humanize = "0.2"
+clap = { version = "4", features = ["derive"] }
+crossbeam = "0.8"
+duckduckgo_rs = "0.0.1"
+tokio = { version = "1", features = ["rt", "macros"] }
+# ddg = "0.5.0"
+diesel = { version = "2", features = ["sqlite"] }
+diesel_migrations = { version = "2", features = ["sqlite"] }
+dotenv = "0.14"
+encoding = "0.2"
+html5ever = "0.27"
+markup5ever_rcdom = "0.3"
+humansize = "2"
+ipnetwork = "0.20"
+irc = "1.1.0"
+lazy_static = "1"
+lru = "0.12"
+mime = "0.3"
+parking_lot = "0.12"
+percent-encoding = "1"
+rand = "0.8"
+rayon = "1"
+regex = "1"
+meval = "0.2"
+reqwest = { version = "0.12", features = ["blocking", "json"] }
+reqwest_011 = { package = "reqwest", version = "0.11" }
+reqwest_010 = { package = "reqwest", version = "0.10" }
+reqwest_09 = { package = "reqwest", version = "0.9" }
+serde = "1"
+futures = "0.3.31"
+serpapi = "1.1.0"
+openssl = { version = "0.10", features = ["vendored"] }
+libsqlite3-sys = { version = "0.31", features = ["bundled"] }
+serde_derive = "1"
+serde_json = "1"
+shlex = "1"
+slog = { version = "2", features = ["max_level_trace", "release_max_level_info"] }
+slog-async = "2"
+slog-term = "2"
+threadpool = "1"
+toml = "0.8"
+url = "2"
+unicode-segmentation = "1"
+warp = "0.3"
+base64 = "0.22"
+urlencoding = "2"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+system-configuration = "0.6"
+
+[dependencies.wolfram_alpha]
+git = "https://github.com/ParadoxSpiral/wolfram-alpha-rs"
+rev = "198387b"
+version = "0.4"
+
+[dependencies.urlshortener]
+git = "https://github.com/ParadoxSpiral/urlshortener-rs"
+rev = "5fb6e62"
+
+[features]
+default = []
+show_description = [] # Show the description meta tag in url-info
+
+[profile.release]
+lto = true
+opt-level = 3
+
+[[bin]]
+name = "migrate_pg_quotes"
+path = "src/bin/migrate_pg_quotes/main.rs"
+
+[[bin]]
+name = "migrate_pg_users"
+path = "src/bin/migrate_pg_users/main.rs"
+
+[[bin]]
+name = "migrate_seen_channels"
+path = "src/bin/migrate_seen_channels/main.rs"
+
+[[bin]]
+name = "migrate_bans"
+path = "src/bin/migrate_bans/main.rs"

@@ -1,0 +1,9 @@
+DROP INDEX idx_ban_nicks_mask;
+DROP INDEX idx_ban_nicks_ban;
+DROP INDEX idx_ban_comments_ban;
+DROP INDEX idx_ban_entries_mask;
+DROP INDEX idx_ban_entries_expiration;
+DROP INDEX idx_ban_entries_channel;
+DROP TABLE ban_nicks;
+DROP TABLE ban_comments;
+DROP TABLE ban_entries;

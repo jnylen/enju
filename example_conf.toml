@@ -1,0 +1,95 @@
+# optional: command_modifier = "." # Character to trigger commands
+# optional: command_modifier2 = "?" # Alternative command modifier
+
+[[server]]
+address = "irc.rizon.net"
+nickname = "enju"
+# optional: alternative_nicknames = ["weebot"]
+nickserv_password = "test123"
+# optional: server_password = "test123"
+database = ".local/share/enju/enju.db" # Different servers may populate the same db
+owners = ["nick1", "$a:accountname"] # nicks or account names ($a:...) that may exec privileged cmds and bootstrap chantracker admins
+# optional: weather_api_key = "key" a https://www.weatherapi.com/ API key
+# optional: wolframalpha_appid = "appid" a https://www.wolframalpha.com/ appid
+# pütional: youtube_api_key = "key" a https://console.developers.google.com api key
+# optional: serpapi_api_key = "key" a https://serpapi.com/ api key
+# optional: google_search_id = "id" a http://cse.google.com/all id
+# optional: google_search_key = "key" a https://developers.google.com/custom-search/json-api/v1/introduction key
+# optional: ids_moe_api_key = "key" a https://ids.moe/ API key
+# optional: openrouter_api_key = "key" a https://openrouter.ai/ API key
+# optional: openrouter_model = "mistralai/mistral-small-3.1-24b-instruct:free" the model to use
+# optional: max_burst_messages = 4
+# optional: burst_window_length = 8 # Time between bursts in seconds
+# optional: wormy_nick = "nick" # nick of a wormy hivemind bot
+
+# Optional: Web server configuration for ChanTracker ban list viewer
+# [server.web_server]
+# enabled = true
+# bind_address = "127.0.0.1:8080"  # Address and port to bind to
+# channel = "##anime"               # Channel to display bans for
+# username = "admin"                # Optional: HTTP Basic auth username (default: "admin")
+# password = "changeme"             # Optional: HTTP Basic auth password (default: "changeme")
+
+use_ssl = true
+port = 6697
+	[[server.channel]]
+	name = "#enju_testing"
+	# optional: password = "channel_key"
+	# optional: url_blacklisted_domains = ["google.com"]
+	# optional: log_channel = "#enju-logs" # Channel to receive ban/kick/protection notifications
+	modules = ["duckduckgo", "google", "jisho", "url-info", "tell", "wolframalpha", "weather",
+			   "wormy", "youtube", "choose", "imdb", "mal", "aotw", "motw", "seen", "quote", "np", "openrouter", "chantracker"]
+
+	# Optional: ChanTracker protection configuration
+	# All protection types are optional - omit any you don't want
+	# [server.channel.protection]
+	# 	[server.channel.protection.flood]
+	# 	messages = 5      # Number of messages
+	# 	seconds = 10      # In this many seconds
+	# 	action = "quiet"  # "ban", "quiet", or "kick"
+	# 	duration = "10m"  # Ban duration: 1y2w3d4h5m6s or -1 for permanent
+	#
+	# 	[server.channel.protection.repeat]
+	# 	messages = 3      # Number of similar messages
+	# 	seconds = 30      # In this many seconds
+	# 	action = "quiet"
+	# 	duration = "15m"
+	#
+	# 	[server.channel.protection.capslock]
+	# 	percent = 70      # Percentage of UPPERCASE
+	# 	min_length = 15   # Minimum message length
+	# 	action = "quiet"
+	# 	duration = "5m"
+	#
+	# 	[server.channel.protection.ctcp]
+	# 	action = "kick"
+	# 	duration = "1h"
+	#
+	# 	[server.channel.protection.hilight]
+	# 	nicks = 4         # Number of nicks mentioned
+	# 	action = "quiet"
+	# 	duration = "10m"
+	#
+	# 	[server.channel.protection.bad_user]
+	# 	infractions = 3   # Number of protection triggers
+	# 	seconds = 600     # In this many seconds
+	# 	action = "ban"
+	# 	duration = "1d"
+	#
+	# 	# Other available protections: low_flood, mass_repeat, notice,
+	# 	# cycle, massjoin, nick_flood, clone, attack
+
+	[[server.channel]]
+	name = "#news"
+	modules = ["url-info", "weather"]
+
+[[server]]
+address = "irc.freenode.net"
+nickname = "enju"
+nickserv_password = "test123"
+database = ".local/share/enju/enju.db" # Different servers may populate the same db
+use_ssl = true
+port = 6697
+	[[server.channel]]
+	name = "##enju_testing"
+	modules = ["url-info"]
